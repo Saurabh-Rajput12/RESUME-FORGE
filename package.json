@@ -1,0 +1,19 @@
+{
+  "name": "resume-builder-server",
+  "version": "1.0.0",
+  "description": "Node.js backend bridge for C++ Resume Builder",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "nodemon server/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "author": "Resume Builder Project",
+  "license": "MIT"
+}

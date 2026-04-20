@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ResumeForge — Professional Resume Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════ HEADER ══ -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-icon">◈</span>
+      <span class="brand-name">ResumeForge</span>
+    </div>
+    <nav class="step-nav" id="stepNav">
+      <div class="step-pill active" data-step="1" onclick="goToStep(1)">
+        <span class="step-num">01</span><span class="step-label">Personal</span>
+      </div>
+      <div class="step-divider">—</div>
+      <div class="step-pill" data-step="2" onclick="goToStep(2)">
+        <span class="step-num">02</span><span class="step-label">Education</span>
+      </div>
+      <div class="step-divider">—</div>
+      <div class="step-pill" data-step="3" onclick="goToStep(3)">
+        <span class="step-num">03</span><span class="step-label">Experience</span>
+      </div>
+      <div class="step-divider">—</div>
+      <div class="step-pill" data-step="4" onclick="goToStep(4)">
+        <span class="step-num">04</span><span class="step-label">Projects</span>
+      </div>
+      <div class="step-divider">—</div>
+      <div class="step-pill" data-step="5" onclick="goToStep(5)">
+        <span class="step-num">05</span><span class="step-label">Skills & More</span>
+      </div>
+    </nav>
+    <div class="header-actions">
+      <button class="btn-ghost" id="previewToggle" onclick="togglePreview()">Live Preview</button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════ MAIN LAYOUT ══ -->
+<main class="app-layout">
+
+  <!-- LEFT: Form Panel -->
+  <section class="form-panel" id="formPanel">
+
+    <!-- ── STEP 1: Personal Info ── -->
+    <div class="form-step active" id="step1">
+      <div class="step-header">
+        <span class="step-badge">01</span>
+        <div>
+          <h2 class="step-title">Personal Details</h2>
+          <p class="step-desc">Your identity and professional summary</p>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field-group full">
+          <label for="name">Full Name <span class="req">*</span></label>
+          <input type="text" id="name" placeholder="e.g. Arjun Sharma" oninput="updatePreview()"/>
+          <div class="field-error" id="nameError"></div>
+        </div>
+        <div class="field-group">
+          <label for="email">Email <span class="req">*</span></label>
+          <input type="email" id="email" placeholder="arjun@example.com" oninput="updatePreview()"/>
+          <div class="field-error" id="emailError"></div>
+        </div>
+        <div class="field-group">
+          <label for="phone">Phone <span class="req">*</span></label>
+          <input type="tel" id="phone" placeholder="+91 98765 43210" oninput="updatePreview()"/>
+          <div class="field-error" id="phoneError"></div>
+        </div>
+        <div class="field-group full">
+          <label for="address">Location / Address</label>
+          <input type="text" id="address" placeholder="e.g. Noida, Uttar Pradesh, India" oninput="updatePreview()"/>
+        </div>
+        <div class="field-group">
+          <label for="linkedin">LinkedIn URL</label>
+          <input type="text" id="linkedin" placeholder="linkedin.com/in/yourname" oninput="updatePreview()"/>
+        </div>
+        <div class="field-group">
+          <label for="github">GitHub / Portfolio URL</label>
+          <input type="text" id="github" placeholder="github.com/yourusername" oninput="updatePreview()"/>
+        </div>
+        <div class="field-group full">
+          <label for="jobTitle">Desired Job Title / Role</label>
+          <input type="text" id="jobTitle" placeholder="e.g. Software Engineer | Full Stack Developer" oninput="updatePreview()"/>
+        </div>
+        <div class="field-group full">
+          <label for="summary">Professional Summary</label>
+          <textarea id="summary" rows="4" placeholder="Write 2-3 sentences about your professional identity, key skills, and career goals..." oninput="updatePreview()"></textarea>
+        </div>
+        <div class="field-group full">
+          <label>Resume Template</label>
+          <div class="template-selector">
+            <div class="template-card active" data-template="classic" onclick="selectTemplate(this)">
+              <div class="template-preview classic-prev"></div>
+              <span>Classic</span>
+            </div>
+            <div class="template-card" data-template="modern" onclick="selectTemplate(this)">
+              <div class="template-preview modern-prev"></div>
+              <span>Modern</span>
+            </div>
+            <div class="template-card" data-template="minimal" onclick="selectTemplate(this)">
+              <div class="template-preview minimal-prev"></div>
+              <span>Minimal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="step-actions">
+        <button class="btn-primary" onclick="goToStep(2)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- ── STEP 2: Education ── -->
+    <div class="form-step" id="step2">
+      <div class="step-header">
+        <span class="step-badge">02</span>
+        <div>
+          <h2 class="step-title">Education</h2>
+          <p class="step-desc">Degrees, diplomas and academic qualifications</p>
+        </div>
+      </div>
+      <div id="educationList"></div>
+      <button class="btn-add" onclick="addEducation()">
+        <span class="add-icon">+</span> Add Education
+      </button>
+      <div class="step-actions">
+        <button class="btn-secondary" onclick="goToStep(1)">← Back</button>
+        <button class="btn-primary" onclick="goToStep(3)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- ── STEP 3: Experience ── -->
+    <div class="form-step" id="step3">
+      <div class="step-header">
+        <span class="step-badge">03</span>
+        <div>
+          <h2 class="step-title">Work Experience</h2>
+          <p class="step-desc">Internships, full-time and part-time roles</p>
+        </div>
+      </div>
+      <div id="experienceList"></div>
+      <button class="btn-add" onclick="addExperience()">
+        <span class="add-icon">+</span> Add Experience / Internship
+      </button>
+      <div class="step-actions">
+        <button class="btn-secondary" onclick="goToStep(2)">← Back</button>
+        <button class="btn-primary" onclick="goToStep(4)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- ── STEP 4: Projects ── -->
+    <div class="form-step" id="step4">
+      <div class="step-header">
+        <span class="step-badge">04</span>
+        <div>
+          <h2 class="step-title">Academic Projects</h2>
+          <p class="step-desc">Personal, academic and open-source projects</p>
+        </div>
+      </div>
+      <div id="projectList"></div>
+      <button class="btn-add" onclick="addProject()">
+        <span class="add-icon">+</span> Add Project
+      </button>
+      <div class="step-actions">
+        <button class="btn-secondary" onclick="goToStep(3)">← Back</button>
+        <button class="btn-primary" onclick="goToStep(5)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- ── STEP 5: Skills + Extras ── -->
+    <div class="form-step" id="step5">
+      <div class="step-header">
+        <span class="step-badge">05</span>
+        <div>
+          <h2 class="step-title">Skills & More</h2>
+          <p class="step-desc">Skills, certificates, achievements, languages &amp; activities</p>
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <div class="subsection">
+        <div class="subsection-title"><span class="subsection-icon">⚙</span> Technical &amp; Soft Skills</div>
+        <div class="skills-input-row">
+          <input type="text" id="skillInput" placeholder="Type a skill, press Enter (e.g. Python)" onkeydown="handleSkillInput(event)"/>
+          <button class="btn-add-skill" onclick="addSkillFromInput()">Add</button>
+        </div>
+        <div class="skills-chips" id="skillsChips"></div>
+        <div class="quick-skills">
+          <p class="quick-label">Quick Add:</p>
+          <div class="quick-chips">
+            <button class="qchip" onclick="quickAddSkill('Python')">Python</button>
+            <button class="qchip" onclick="quickAddSkill('JavaScript')">JavaScript</button>
+            <button class="qchip" onclick="quickAddSkill('C++')">C++</button>
+            <button class="qchip" onclick="quickAddSkill('Java')">Java</button>
+            <button class="qchip" onclick="quickAddSkill('React')">React</button>
+            <button class="qchip" onclick="quickAddSkill('Node.js')">Node.js</button>
+            <button class="qchip" onclick="quickAddSkill('SQL')">SQL</button>
+            <button class="qchip" onclick="quickAddSkill('Git')">Git</button>
+            <button class="qchip" onclick="quickAddSkill('Machine Learning')">Machine Learning</button>
+            <button class="qchip" onclick="quickAddSkill('Docker')">Docker</button>
+            <button class="qchip" onclick="quickAddSkill('AWS')">AWS</button>
+            <button class="qchip" onclick="quickAddSkill('Communication')">Communication</button>
+            <button class="qchip" onclick="quickAddSkill('Leadership')">Leadership</button>
+            <button class="qchip" onclick="quickAddSkill('Problem Solving')">Problem Solving</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certificates -->
+      <div class="subsection">
+        <div class="subsection-title"><span class="subsection-icon">🎓</span> Certifications &amp; Courses</div>
+        <div id="certificateList"></div>
+        <button class="btn-add btn-add-sm" onclick="addCertificate()">
+          <span class="add-icon">+</span> Add Certificate
+        </button>
+      </div>
+
+      <!-- Achievements -->
+      <div class="subsection">
+        <div class="subsection-title"><span class="subsection-icon">🏆</span> Achievements &amp; Awards</div>
+        <div id="achievementList"></div>
+        <button class="btn-add btn-add-sm" onclick="addAchievement()">
+          <span class="add-icon">+</span> Add Achievement
+        </button>
+      </div>
+
+      <!-- Languages -->
+      <div class="subsection">
+        <div class="subsection-title"><span class="subsection-icon">🌐</span> Languages Known</div>
+        <div id="languageList"></div>
+        <button class="btn-add btn-add-sm" onclick="addLanguage()">
+          <span class="add-icon">+</span> Add Language
+        </button>
+      </div>
+
+      <!-- Extra-Curriculars -->
+      <div class="subsection">
+        <div class="subsection-title"><span class="subsection-icon">⭐</span> Extra-Curricular Activities</div>
+        <div id="extraList"></div>
+        <button class="btn-add btn-add-sm" onclick="addExtra()">
+          <span class="add-icon">+</span> Add Activity
+        </button>
+      </div>
+
+      <!-- Hobbies -->
+      <div class="subsection">
+        <div class="subsection-title"><span class="subsection-icon">♟</span> Hobbies &amp; Interests</div>
+        <div class="skills-input-row">
+          <input type="text" id="hobbyInput" placeholder="e.g. Chess, Photography, Open Source" onkeydown="handleHobbyInput(event)"/>
+          <button class="btn-add-skill" onclick="addHobbyFromInput()">Add</button>
+        </div>
+        <div class="skills-chips" id="hobbiesChips"></div>
+      </div>
+
+      <!-- References -->
+      <div class="subsection">
+        <div class="subsection-title"><span class="subsection-icon">👤</span> References</div>
+        <div id="referenceList"></div>
+        <button class="btn-add btn-add-sm" onclick="addReference()">
+          <span class="add-icon">+</span> Add Reference
+        </button>
+      </div>
+
+      <!-- Declaration -->
+      <div class="subsection">
+        <div class="subsection-title"><span class="subsection-icon">✍</span> Declaration <span style="font-weight:400;font-size:0.75rem;color:var(--text-3)">(Optional)</span></div>
+        <div class="field-group">
+          <textarea id="declaration" rows="3" placeholder="I hereby declare that all information provided is true and correct to the best of my knowledge and belief." oninput="updatePreview()"></textarea>
+        </div>
+      </div>
+
+      <div class="step-actions">
+        <button class="btn-secondary" onclick="goToStep(4)">← Back</button>
+        <button class="btn-generate" onclick="generateResume()">
+          <span class="generate-icon">⚡</span> Generate Resume
+        </button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- RIGHT: Preview Panel -->
+  <section class="preview-panel" id="previewPanel">
+    <div class="preview-header">
+      <span class="preview-label">Live Preview</span>
+      <div class="preview-controls">
+        <select id="zoomSelect" onchange="setZoom(this.value)">
+          <option value="0.45">45%</option>
+          <option value="0.6" selected>60%</option>
+          <option value="0.75">75%</option>
+          <option value="1">100%</option>
+        </select>
+      </div>
+    </div>
+    <div class="preview-viewport" id="previewViewport">
+      <div class="resume-page" id="resumePreview" style="transform:scale(0.6);transform-origin:top center;">
+        <div class="empty-preview">
+          <div class="empty-icon">◈</div>
+          <p>Fill in your details to see<br/>your resume come to life</p>
+        </div>
+      </div>
+    </div>
+    <div class="preview-footer">
+      <button class="btn-download" id="downloadBtn" onclick="downloadPDF()" disabled>
+        ↓ Download PDF
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-box">
+    <div class="loading-spinner"></div>
+    <p class="loading-text">C++ engine processing<span class="dots"></span></p>
+    <p class="loading-sub">Building your professional resume</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
